@@ -47,6 +47,17 @@
       line-height: 1.6;
     }
 
+    .deadline-bar {
+      background: var(--plum);
+      color: #fff;
+      text-align: center;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      padding: 0.5rem 1rem;
+    }
+    .deadline-bar a { color: #fff; font-weight: 700; text-decoration: underline; white-space: nowrap; }
+    .deadline-bar a:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+
     /* ─── NAV ─── */
     nav {
       position: sticky;
@@ -744,6 +755,8 @@
 </script>
 </head>
 <body>
+
+  <p class="deadline-bar">Dec 15 is the last day to enroll for coverage starting Jan 1, 2027. <a href="#quote">Get a free quote</a></p>
 
   <!-- ═══ NAV ═══ -->
   <nav>
