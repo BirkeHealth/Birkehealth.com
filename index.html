@@ -16,690 +16,105 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap"></noscript>
 
   <style>
-    :root {
-      --plum: #5C0A6B;
-      --plum-light: #7B0E8F;
-      --plum-pale: #f3e8f7;
-      --gold: #C9A84C;
-      --gold-light: #f0d88a;
-      --cream: #FDFAF5;
-      --ink: #1A0A1E;
-      --muted: #6B6070;
-      --white: #ffffff;
-      --font-display: 'Playfair Display', Georgia, serif;
-      --font-body: 'DM Sans', sans-serif;
-    }
-
+    :root { --accent: #5C0A6B; --accent-dark: #44074F; --accent-pale: #f6eefa; --ink: #1f2328; --muted: #5b6470; --line: #e3e6ea; --soft: #f6f7f9; --white: #fff;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
-
-    body {
-      font-family: var(--font-body);
-      background: var(--cream);
-      color: var(--ink);
-      font-size: 16px;
-      line-height: 1.6;
-    }
-
-    .deadline-bar {
-      background: var(--plum);
-      color: #fff;
-      text-align: center;
-      font-size: 0.9rem;
-      line-height: 1.4;
-      padding: 0.5rem 1rem;
-    }
-    .deadline-bar a { color: #fff; font-weight: 700; text-decoration: underline; white-space: nowrap; }
-    .deadline-bar a:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
-
-    /* ─── NAV ─── */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--white);
-      border-bottom: 1px solid #e8dff0;
-      padding: 0 2rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 68px;
-    }
-
-    .nav-logo {
-      font-family: var(--font-display);
-      font-size: 1.3rem;
-      color: var(--plum);
-      text-decoration: none;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-    }
-    .nav-logo span { color: var(--gold); }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-    .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--plum); }
-
-    .nav-cta {
-      background: var(--plum);
-      color: var(--white) !important;
-      padding: 0.55rem 1.4rem;
-      border-radius: 50px;
-      transition: background 0.2s !important;
-    }
-    .nav-cta:hover { background: var(--plum-light) !important; color: var(--white) !important; }
-
-    /* ─── HERO ─── */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      background: var(--plum);
-      min-height: 92vh;
-      display: flex;
-      align-items: center;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at 70% 50%, #7B0E8F 0%, #3a0045 55%, #1A0A1E 100%);
-    }
-
-    .hero-noise {
-      position: absolute;
-      inset: 0;
-      opacity: 0.04;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-size: 200px;
-    }
-
-    /* decorative circle */
-    .hero::after {
-      content: '';
-      position: absolute;
-      right: -120px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 560px;
-      height: 560px;
-      border-radius: 50%;
-      background: var(--gold);
-      opacity: 0.08;
-    }
-
-    .hero-inner {
-      position: relative;
-      z-index: 2;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 5rem 2rem;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: 4rem;
-    }
-
-    .hero-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 1.5rem;
-    }
-    .hero-label::before {
-      content: '';
-      display: inline-block;
-      width: 28px;
-      height: 2px;
-      background: var(--gold);
-    }
-
-    .hero-title {
-      font-family: var(--font-display);
-      font-size: clamp(2.8rem, 5vw, 4.5rem);
-      font-weight: 900;
-      color: var(--white);
-      line-height: 1.08;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.5rem;
-    }
-    .hero-title em {
-      font-style: normal;
-      color: var(--gold);
-    }
-
-    .hero-sub {
-      font-size: 1.05rem;
-      color: rgba(255,255,255,0.72);
-      max-width: 460px;
-      margin-bottom: 2.5rem;
-      font-weight: 300;
-      line-height: 1.7;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: var(--gold);
-      color: var(--ink);
-      padding: 0.9rem 2rem;
-      border-radius: 50px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 4px 20px rgba(201,168,76,0.35);
-    }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201,168,76,0.45); }
-
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      border: 1.5px solid rgba(255,255,255,0.35);
-      color: var(--white);
-      padding: 0.9rem 2rem;
-      border-radius: 50px;
-      font-weight: 500;
-      font-size: 0.95rem;
-      text-decoration: none;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
-
-    /* hero price badge */
-    .hero-badge {
-      background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 20px;
-      padding: 2rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 0.4rem;
-      backdrop-filter: blur(10px);
-    }
-    .hero-badge .price {
-      font-family: var(--font-display);
-      font-size: 3.5rem;
-      font-weight: 900;
-      color: var(--gold);
-      line-height: 1;
-    }
-    .hero-badge .price-label {
-      font-size: 0.8rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.55);
-    }
-    .hero-badge .price-desc {
-      font-size: 1rem;
-      color: rgba(255,255,255,0.85);
-      font-weight: 300;
-      margin-top: 0.5rem;
-    }
-    .hero-badge .divider {
-      width: 40px;
-      height: 1px;
-      background: var(--gold);
-      opacity: 0.4;
-      margin: 0.8rem 0;
-    }
-    .hero-badge .stat {
-      font-family: var(--font-display);
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--white);
-    }
-    .hero-badge .stat-label {
-      font-size: 0.78rem;
-      color: rgba(255,255,255,0.5);
-      letter-spacing: 0.06em;
-    }
-
-    /* ─── PARTNERS ─── */
-    .partners {
-      background: var(--white);
-      padding: 3rem 2rem;
-      border-bottom: 1px solid #ede8f5;
-    }
-    .partners-inner {
-      max-width: 1000px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .partners-label {
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 2rem;
-    }
-    .partners-logos {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 3rem;
-    }
-    .partner-name {
-      font-family: var(--font-display);
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: #c0aac9;
-      letter-spacing: -0.01em;
-      transition: color 0.2s;
-      cursor: default;
-    }
-    .partner-name:hover { color: var(--plum); }
-
-    /* ─── SECTION SHARED ─── */
-    section.section {
-      padding: 6rem 2rem;
-    }
-    .section-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-    .section-tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--plum);
-      margin-bottom: 1rem;
-      font-weight: 500;
-    }
-    .section-heading {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 3.5vw, 3rem);
-      font-weight: 900;
-      color: var(--ink);
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      margin-bottom: 1rem;
-    }
-    .section-sub {
-      font-size: 1.05rem;
-      color: var(--muted);
-      font-weight: 300;
-      max-width: 560px;
-      margin-bottom: 3.5rem;
-      line-height: 1.7;
-    }
-
-    /* ─── ABOUT CARDS ─── */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
-    }
-
-    .card {
-      background: var(--white);
-      border: 1px solid #ede8f5;
-      border-radius: 16px;
-      overflow: hidden;
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-    .card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 16px 40px rgba(92,10,107,0.1);
-    }
-
-    .card-img {
-      width: 100%;
-      aspect-ratio: 4/3;
-      object-fit: cover;
-      display: block;
-      background: var(--plum-pale);
-    }
-
-    /* placeholder for cards without images */
-    .card-img-placeholder {
-      width: 100%;
-      aspect-ratio: 4/3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3rem;
-    }
-    .card-img-placeholder.bg1 { background: linear-gradient(135deg, #5C0A6B22, #C9A84C22); }
-    .card-img-placeholder.bg2 { background: linear-gradient(135deg, #0a6b5c22, #4ca8c922); }
-    .card-img-placeholder.bg3 { background: linear-gradient(135deg, #6b5c0a22, #c94c4c22); }
-
-    .card-body {
-      padding: 1.75rem;
-    }
-    .card-badge {
-      display: inline-block;
-      background: var(--plum-pale);
-      color: var(--plum);
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.25rem 0.75rem;
-      border-radius: 50px;
-      margin-bottom: 1rem;
-    }
-    .card h3 {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 0.75rem;
-      line-height: 1.3;
-    }
-    .card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.7;
-      font-weight: 300;
-    }
-
-    /* ─── CONTACT ─── */
-    section.contact-section {
-      background: var(--ink);
-      padding: 6rem 2rem;
-    }
-    .contact-grid {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5rem;
-      align-items: start;
-    }
-    .contact-section .section-tag { color: var(--gold); }
-    .contact-section .section-heading { color: var(--white); }
-    .contact-section .section-sub { color: rgba(255,255,255,0.55); margin-bottom: 2.5rem; }
-
-    .contact-detail {
-      display: flex;
-      align-items: flex-start;
-      gap: 1rem;
-      margin-bottom: 1.75rem;
-    }
-    .contact-detail-icon {
-      width: 40px;
-      height: 40px;
-      background: rgba(255,255,255,0.07);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      flex-shrink: 0;
-    }
-    .contact-detail-text strong {
-      display: block;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--gold);
-      margin-bottom: 0.2rem;
-    }
-    .contact-detail-text span {
-      font-size: 0.95rem;
-      color: rgba(255,255,255,0.75);
-      font-weight: 300;
-    }
-    .contact-detail-text a {
-      color: var(--white);
-      text-decoration: none;
-      font-size: 0.95rem;
-    }
-    .contact-detail-text a:hover { color: var(--gold); }
-
-    .hours-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 0.5rem;
-    }
-    .hours-table td {
-      padding: 0.35rem 0;
-      font-size: 0.88rem;
-      color: rgba(255,255,255,0.6);
-      font-weight: 300;
-    }
-    .hours-table td:first-child {
-      font-weight: 500;
-      color: rgba(255,255,255,0.85);
-      width: 50px;
-    }
-
-    /* Form */
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 1.1rem;
-    }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
-    .form-group label {
-      font-size: 0.75rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.5);
-    }
-    .form-group input,
-    .form-group textarea {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 10px;
-      padding: 0.8rem 1rem;
-      color: var(--white);
-      font-family: var(--font-body);
-      font-size: 0.95rem;
-      transition: border-color 0.2s, background 0.2s;
-      outline: none;
-      resize: vertical;
-    }
-    .form-group input::placeholder,
-    .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
-    .form-group input:focus,
-    .form-group textarea:focus {
-      border-color: var(--gold);
-      background: rgba(255,255,255,0.09);
-    }
-    .form-group textarea { min-height: 120px; }
-
-    .btn-form {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      background: var(--gold);
-      color: var(--ink);
-      padding: 0.9rem 2rem;
-      border-radius: 50px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
-      font-family: var(--font-body);
-      align-self: flex-start;
-      box-shadow: 0 4px 20px rgba(201,168,76,0.3);
-    }
-    .btn-form:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201,168,76,0.4); }
-
-    /* ─── FOOTER ─── */
-    footer {
-      background: #110517;
-      padding: 2.5rem 2rem;
-      text-align: center;
-    }
-    .footer-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-    }
-    .footer-brand {
-      font-family: var(--font-display);
-      font-size: 1rem;
-      color: rgba(255,255,255,0.35);
-    }
-    .footer-brand strong { color: var(--gold); font-weight: 700; }
-    .footer-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-    .footer-links a {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: rgba(255,255,255,0.3);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .footer-links a:hover { color: var(--gold); }
-    .footer-copy {
-      font-size: 0.78rem;
-      color: rgba(255,255,255,0.2);
-    }
-
-    /* ─── ANIMATIONS ─── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(28px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .fade-up {
-      opacity: 0;
-      animation: fadeUp 0.7s ease forwards;
-    }
-    .delay-1 { animation-delay: 0.15s; }
-    .delay-2 { animation-delay: 0.3s; }
-    .delay-3 { animation-delay: 0.45s; }
-    .delay-4 { animation-delay: 0.6s; }
-
-    /* ─── MOBILE ─── */
-    .hamburger {
-      display: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0.5rem;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .hamburger span {
-      display: block;
-      width: 24px;
-      height: 2px;
-      background: var(--plum);
-      transition: all 0.3s;
-    }
-
-    @media (max-width: 900px) {
-      .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 3rem; }
-      .hero-sub { margin: 0 auto 2.5rem; }
-      .hero-actions { justify-content: center; }
-      .hero-badge { max-width: 320px; margin: 0 auto; }
-      .cards-grid { grid-template-columns: 1fr 1fr; }
-      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
-    }
-
-    @media (max-width: 640px) {
-      .nav-links { display: none; }
-      .hamburger { display: flex; }
-      .cards-grid { grid-template-columns: 1fr; }
-      .form-row { grid-template-columns: 1fr; }
-      .footer-inner { flex-direction: column; text-align: center; }
-    }
-
-    /* ─── QUOTE FORM ─── */
-    .quote-wrap { scroll-margin-top: 90px; }
-    .quote-title {
-      font-family: var(--font-display);
-      font-size: 1.6rem;
-      color: var(--white);
-      margin-bottom: 0.4rem;
-    }
-    .quote-intro { color: rgba(255,255,255,0.6); font-size: 0.92rem; margin-bottom: 1.5rem; }
-    .form-group select {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 10px;
-      padding: 0.8rem 1rem;
-      color: var(--white);
-      font-family: var(--font-body);
-      font-size: 0.95rem;
-      outline: none;
-    }
-    .form-group select option { color: var(--ink); }
-    .form-group select:focus { border-color: var(--gold); }
-    .form-group input[type="date"] { color-scheme: dark; }
-    .quote-consent label {
-      display: flex;
-      gap: 0.75rem;
-      align-items: flex-start;
-      font-size: 0.75rem;
-      line-height: 1.55;
-      color: rgba(255,255,255,0.6);
-      cursor: pointer;
-    }
-    .quote-consent strong { color: rgba(255,255,255,0.85); }
-    .quote-consent input { margin-top: 0.2rem; width: 18px; height: 18px; flex-shrink: 0; accent-color: var(--gold); }
-    .has-error input, .has-error select { border-color: #ff8a80 !important; }
-    .field-error { color: #ff8a80; font-size: 0.8rem; }
-    .quote-consent .field-error { display: block; margin: 0.4rem 0 0 1.9rem; }
-    .quote-status { color: #ff8a80; font-size: 0.9rem; min-height: 1em; }
-    .btn-form:disabled { opacity: 0.6; cursor: wait; transform: none; }
+    body { font-family: var(--font); color: var(--ink); background: var(--white); line-height: 1.55; font-size: 16px; }
+    a { color: var(--accent); }
+    img { max-width: 100%; height: auto; }
+    .hero-grid > *, .form-row > * { min-width: 0; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+    .disclosure { background: var(--soft); border-bottom: 1px solid var(--line); font-size: .78rem; color: var(--muted); padding: .45rem 0; }
+    .deadline-bar { background: var(--accent); color: #fff; text-align: center; font-size: .9rem; padding: .55rem 1rem; }
+    .deadline-bar a { color: #fff; font-weight: 700; }
+    nav.site-nav { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--line); }
+    nav.site-nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 68px; }
+    .nav-logo img { display: block; }
+    .nav-links { display: flex; align-items: center; gap: 1.6rem; list-style: none; }
+    .nav-links a { color: var(--ink); text-decoration: none; font-size: .95rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links .nav-cta { background: var(--accent); color: #fff; padding: .55rem 1.1rem; border-radius: 999px; font-weight: 600; }
+    .nav-links .nav-cta:hover { background: var(--accent-dark); color: #fff; }
+    .hamburger { display: none; background: none; border: 0; padding: .5rem; cursor: pointer; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--ink); margin: 5px 0; }
+    .hero { background: linear-gradient(180deg, var(--accent-pale) 0%, #fff 100%); padding: 3.5rem 0 3rem; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 3rem; align-items: start; }
+    .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: .8rem; }
+    .hero h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.12; letter-spacing: -.02em; margin-bottom: 1rem; }
+    .hero-sub { font-size: 1.15rem; color: var(--muted); max-width: 34rem; margin-bottom: 1.5rem; }
+    .checks { list-style: none; display: grid; gap: .7rem; margin-bottom: 1.5rem; }
+    .checks li { display: flex; gap: .65rem; align-items: flex-start; font-size: 1rem; }
+    .checks li::before { content: ""; flex: none; width: 1.3rem; height: 1.3rem; border-radius: 50%; margin-top: .1rem;
+      background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3Cpath fill='none' stroke='white' stroke-width='2.2' d='M5 10.5l3.2 3.2L15 6.8'/%3E%3C/svg%3E") center/100% no-repeat; }
+    .hero-phone { font-size: .95rem; color: var(--muted); }
+    .hero-phone a { font-weight: 700; text-decoration: none; }
+    .quote-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1.6rem; box-shadow: 0 10px 30px rgba(20,30,45,.08); scroll-margin-top: 90px; }
+    .quote-title { font-size: 1.35rem; margin-bottom: .3rem; }
+    .quote-intro { color: var(--muted); font-size: .92rem; margin-bottom: 1.1rem; }
+    .quote-form { display: grid; gap: .85rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; }
+    .form-group, .form-field { display: grid; gap: .3rem; align-content: start; }
+    .quote-form label { font-size: .8rem; font-weight: 600; color: var(--ink); }
+    .quote-form input[type=text], .quote-form input[type=tel], .quote-form input[type=email], .quote-form input[type=date], .quote-form select {
+      width: 100%; font: inherit; font-size: .95rem; padding: .65rem .8rem; border: 1px solid #c9ced6; border-radius: 8px; background: #fff; color: var(--ink); }
+    .quote-form input:focus, .quote-form select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+    .quote-consent label { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400; font-size: .74rem; line-height: 1.5; color: var(--muted); cursor: pointer; }
+    .quote-consent strong { color: var(--ink); }
+    .quote-consent input { margin-top: .2rem; width: 18px; height: 18px; flex: none; accent-color: var(--accent); }
+    .quote-form button[type=submit] { font: inherit; font-weight: 700; font-size: 1rem; background: var(--accent); color: #fff; border: 0; border-radius: 999px; padding: .85rem 1.2rem; cursor: pointer; }
+    .quote-form button[type=submit]:hover { background: var(--accent-dark); }
+    .quote-form button[type=submit]:disabled { opacity: .6; cursor: wait; }
+    .has-error input, .has-error select { border-color: #c62828 !important; }
+    .field-error { color: #c62828; font-size: .78rem; }
+    .quote-consent .field-error { display: block; margin: .3rem 0 0 1.7rem; }
+    .quote-status { color: #c62828; font-size: .9rem; min-height: 1em; }
     .quote-form[hidden] { display: none !important; }
     .quote-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-    .quote-success a { color: var(--gold-light); }
+    .form-success { display: none; background: var(--accent-pale); border: 1px solid var(--accent); border-radius: 10px; padding: 1.1rem; text-align: center; }
     .quote-success:not([hidden]) { display: block; }
-
-    /* ─── FORM SUCCESS ─── */
-    .form-success {
-      display: none;
-      background: rgba(201,168,76,0.12);
-      border: 1px solid var(--gold);
-      border-radius: 12px;
-      padding: 1.2rem;
-      color: var(--gold);
-      font-size: 0.95rem;
-      text-align: center;
+    section.block { padding: 3.5rem 0; }
+    section.block.soft { background: var(--soft); }
+    .section-title { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -.01em; margin-bottom: .5rem; }
+    .section-sub { color: var(--muted); max-width: 40rem; margin-bottom: 2rem; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; list-style: none; counter-reset: s; }
+    .steps li { counter-increment: s; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem; }
+    .steps li::before { content: counter(s); display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; margin-bottom: .7rem; }
+    .steps h3 { font-size: 1.05rem; margin-bottom: .3rem; }
+    .steps p { color: var(--muted); font-size: .94rem; }
+    .guides { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .guide { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem; text-decoration: none; color: var(--ink); transition: box-shadow .15s, transform .15s; }
+    .guide:hover { box-shadow: 0 8px 24px rgba(20,30,45,.1); transform: translateY(-2px); }
+    .guide h3 { font-size: 1.02rem; line-height: 1.35; margin-bottom: .5rem; }
+    .guide p { color: var(--muted); font-size: .9rem; flex: 1; }
+    .guide span { color: var(--accent); font-weight: 600; font-size: .9rem; margin-top: .8rem; }
+    .more-link { display: inline-block; margin-top: 1.4rem; font-weight: 600; }
+    .faq { max-width: 52rem; }
+    .faq details { border-bottom: 1px solid var(--line); padding: 1rem 0; }
+    .faq summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--accent); }
+    .faq details[open] summary::after { content: "\2212"; }
+    .faq details p { color: var(--muted); margin-top: .6rem; }
+    .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .contact-grid div { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 1.3rem; }
+    .contact-grid strong { display: block; margin-bottom: .25rem; }
+    .contact-grid span, .contact-grid a { color: var(--muted); }
+    footer { background: #14181d; color: #c9ced6; padding: 2.5rem 0; font-size: .85rem; }
+    footer a { color: #fff; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; display: grid; gap: .8rem; }
+    .footer-links, .footer-nav { list-style: none; display: flex; gap: 1.2rem; flex-wrap: wrap; }
+    .footer-copy { max-width: 60rem; line-height: 1.55; }
+    @media (max-width: 900px) {
+      .hero-grid, .steps, .guides, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero { padding-top: 2rem; }
+      .hamburger { display: block; }
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; padding: 1rem 1.25rem 1.4rem; gap: 1rem; }
+      .nav-links.open { display: flex; }
     }
+    @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
   </style>
   <script src="tracking.js" defer></script>
 <script type="application/ld+json">
@@ -755,137 +170,38 @@
 </script>
 </head>
 <body>
-
+  <div class="disclosure"><div class="wrap">Advertiser disclosure: Birke Health is an advertising and informational website, not an insurance agency. Licensed agents we refer you to may pay us, and the fee does not depend on whether you buy a plan.</div></div>
   <p class="deadline-bar">Dec 15 is the last day to enroll for coverage starting Jan 1, 2027. <a href="#quote">Talk to a licensed agent</a></p>
-
-  <!-- ═══ NAV ═══ -->
-  <nav>
-    <a href="#" class="nav-logo-img">
-      <img src="data:image/webp;base64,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QWx0PgogICAgPHJkZjpsaSB4bWw6bGFuZz0neC1kZWZhdWx0Jz5CaXJrZWhlYWx0aC5jb20gLSAxPC9yZGY6bGk+CiAgIDwvcmRmOkFsdD4KICA8L2RjOnRpdGxlPgogPC9yZGY6RGVzY3JpcHRpb24+CgogPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9JycKICB4bWxuczpwZGY9J2h0dHA6Ly9ucy5hZG9iZS5jb20vcGRmLzEuMy8nPgogIDxwZGY6QXV0aG9yPk9wZXJhdGlvbnMgQ29tcGFueTwvcGRmOkF1dGhvcj4KIDwvcmRmOkRlc2NyaXB0aW9uPgoKIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PScnCiAgeG1sbnM6eG1wPSdodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvJz4KICA8eG1wOkNyZWF0b3JUb29sPkNhbnZhIGRvYz1EQUd3SzlVZXdlWSB1c2VyPVVBRmlWZlNNTmx3IGJyYW5kPUJBRmlWUWRzS0M0IHRlbXBsYXRlPTwveG1wOkNyZWF0b3JUb29sPgogPC9yZGY6RGVzY3JpcHRpb24+CjwvcmRmOlJERj4KPC94OnhtcG1ldGE+Cjw/eHBhY2tldCBlbmQ9J3InPz4=" alt="Birkehealth.com – Insurance Made Easy" style="height:48px; width:auto; display:block;">
-    </a>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="learn.html">Learn</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li><a href="/blog/">Blog</a></li>
-      <li><a href="#quote" class="nav-cta">Talk to an Agent</a></li>
-    </ul>
-    <button class="hamburger" aria-label="Menu" id="menuBtn">
-      <span></span><span></span><span></span>
-    </button>
+  <nav class="site-nav">
+    <div class="wrap">
+      <a href="/" class="nav-logo"><img src="logo.webp" width="160" height="40" alt="Birke Health"></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#guides">Guides</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#quote" class="nav-cta">Talk to an agent</a></li>
+      </ul>
+      <button class="hamburger" aria-label="Menu" id="menuBtn"><span></span><span></span><span></span></button>
+    </div>
   </nav>
 
-  <!-- ═══ HERO ═══ -->
   <section class="hero">
-    <div class="hero-noise"></div>
-    <div class="hero-inner">
+    <div class="wrap hero-grid">
       <div>
-        <p class="hero-label fade-up">Health Insurance Information</p>
-        <h1 class="hero-title">
-          Don't Overpay for<br><em>Health Insurance.</em>
-        </h1>
-        <p class="hero-sub fade-up delay-2">
-          Plain-English guides to ACA health insurance, enrollment deadlines and savings. Want to talk to someone? Request a call from a licensed insurance agent.
-        </p>
-        <div class="hero-actions fade-up delay-3">
-          <a href="#quote" class="btn-primary">
-            Request a Call From a Licensed Agent
-          </a>
-          <a href="/blog/" class="btn-outline">
-            Read the Guides
-          </a>
-        </div>
+        <p class="eyebrow">Florida health insurance information</p>
+        <h1>Understand your health insurance options, then talk to a licensed agent</h1>
+        <p class="hero-sub">Plain-English guides on ACA enrollment, savings and deadlines. When you are ready, ask a licensed insurance agent to call you.</p>
+        <ul class="checks">
+        <li>Guides written for Florida families</li>
+        <li>A licensed agent calls you. Birke Health does not sell insurance</li>
+        <li>Free to request a call</li>
+        </ul>
+        <p class="hero-phone">Prefer to talk now? Call <a href="tel:8003182797">800-318-2797</a></p>
       </div>
-      <div class="fade-up delay-4">
-        <div class="hero-badge">
-          <p class="price-label">Free to use</p>
-          <p class="price-desc">Birke Health is an information and advertising website. It does not sell insurance or quote prices. When you ask for a call, a licensed agent contacts you.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ═══ ABOUT ═══ -->
-  <section class="section" id="about">
-    <div class="section-inner">
-      <p class="section-tag">Who We Are</p>
-      <h2 class="section-heading">About Birke Health</h2>
-      <p class="section-sub">Plain-English health insurance information for every American family.</p>
-
-      <div class="cards-grid">
-        <!-- Card 1 -->
-        <div class="card">
-          <div class="card-img-placeholder bg1">🧠</div>
-          <div class="card-body">
-            <span class="card-badge">Meet Birke</span>
-            <h3>Who is Birke?</h3>
-            <p>Birke is the AI-powered advisor behind BirkeHealth.com — a Cuban-Miami financial expert. From Brickell professionals to Homestead retirees, Birke breaks down confusing insurance terms into straight talk with Miami flavor. Like having your wisest tío who actually understands insurance.</p>
-          </div>
-        </div>
-        <!-- Card 2 -->
-        <div class="card">
-          <div class="card-img-placeholder bg2">🎯</div>
-          <div class="card-body">
-            <span class="card-badge">Our Mission</span>
-            <h3>Insurance Made Easy</h3>
-            <p>We believe every American deserves to understand their health insurance without a degree in finance. Through our AI advisor and partnership with InsuredKenny, we transform confusing insurance jargon into clear, actionable guidance. From Miami-Dade to Minnesota, no family gets blindsided by healthcare costs.</p>
-          </div>
-        </div>
-        <!-- Card 3 -->
-        <div class="card">
-          <div class="card-img-placeholder bg3">🛡️</div>
-          <div class="card-body">
-            <span class="card-badge">Our Promise</span>
-            <h3>Who We Are at BirkeHealth</h3>
-            <p>We're your defense against a system designed to confuse. We've seen families struggle with premium shock, coverage denials, and impossible choices. We break down complex policies into plain English, track market changes that affect your wallet, and find real solutions — for every income and zip code.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ CONTACT ═══ -->
-  <section class="contact-section" id="contact">
-    <div class="contact-grid">
-      <!-- Info -->
-      <div>
-        <p class="section-tag">Get in Touch</p>
-        <h2 class="section-heading">Contact Us</h2>
-        <p class="section-sub">Questions about the site, or want to talk to a licensed agent? Call during business hours or fill out the form.</p>
-
-        <div class="contact-detail">
-          <div class="contact-detail-icon">📍</div>
-          <div class="contact-detail-text">
-            <strong>Service area</strong>
-            <span>All of Florida, by phone and online</span>
-          </div>
-        </div>
-
-        <div class="contact-detail">
-          <div class="contact-detail-icon">📞</div>
-          <div class="contact-detail-text">
-            <strong>Phone</strong>
-            <a href="tel:+18003182797">800-318-2797</a>
-          </div>
-        </div>
-
-        <div class="contact-detail">
-          <div class="contact-detail-icon">🕐</div>
-          <div class="contact-detail-text">
-            <strong>Hours</strong>
-            <table class="hours-table">
-              <tr><td>Mon–Fri</td><td>10:00 am – 6:00 pm</td></tr>
-              <tr><td>Sat–Sun</td><td>Closed</td></tr>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- Quote form -->
-      <div id="quote" class="quote-wrap">
-        <h3 class="quote-title">Request a Call From a Licensed Agent</h3>
-        <p class="quote-intro">Fill in your basic information and a licensed insurance agent will contact you. Birke Health does not sell insurance or give quotes.</p>
+      <div class="quote-card" id="quote">
+        <h2 class="quote-title">Request a call from a licensed agent</h2>
+        <p class="quote-intro">It takes about a minute. A licensed insurance agent will contact you.</p>
         <form class="contact-form quote-form" data-site="birke" data-lang="en"
               data-endpoint="https://bha-crm.onrender.com/api/public/quote-request" novalidate>
           <div class="form-row">
@@ -947,7 +263,7 @@
             <label>
               <input type="checkbox" name="consent">
               <span><strong>Consent for Communications and Data Use *</strong><br>
-              I authorize Birke Health Agency LLC, to contact me by phone, text message, or email with information about quotes or enrollment in health insurance, and to share my information for legitimate commercial purposes. I give my express written consent in accordance with the Telephone Consumer Protection Act (TCPA), 47 U.S.C. § 227 and 47 C.F.R. § 64.1200, and the CAN-SPAM Act, understanding that I can revoke this consent at any time</span>
+              I agree that Birke Health Agency LLC (Birke Health) may share my information with licensed insurance agents and agencies, and that they and Birke Health may contact me about health insurance by phone, text message or email, including with automated technology or prerecorded messages. I give my express written consent under the Telephone Consumer Protection Act (TCPA), 47 U.S.C. § 227 and 47 C.F.R. § 64.1200, and the CAN-SPAM Act. Consent is not a condition of buying anything. Message and data rates may apply. I can revoke consent at any time by replying STOP.</span>
             </label>
           </div>
           <button type="submit" class="btn-form">Request a Call</button>
@@ -961,7 +277,59 @@
     </div>
   </section>
 
-  <!-- ═══ FOOTER ═══ -->
+  <section class="block soft" id="how">
+    <div class="wrap">
+      <h2 class="section-title">How it works</h2>
+      <p class="section-sub">Three steps, no obligation.</p>
+      <ol class="steps">
+      <li><h3>Tell us the basics</h3><p>Share your contact details, ZIP code, household size and income range.</p></li>
+      <li><h3>A licensed agent contacts you</h3><p>We refer your request to a licensed insurance agent or agency, who calls, texts or emails you.</p></li>
+      <li><h3>You decide</h3><p>The agent explains the plans available to you. You choose whether to enroll.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="guides">
+    <div class="wrap">
+      <h2 class="section-title">Guides for Florida families</h2>
+      <p class="section-sub">Plain-English answers on deadlines, premiums and coverage.</p>
+      <div class="guides">
+      <a class="guide" href="/blog/missed-december-15-deadline-florida.html"><h3>Missed the Dec 15 Deadline in Florida? Here Is What Happens Next</h3><p>Missed December 15 for 2027 health insurance? You can still enroll through January 15, 2027, with coverage starting February…</p><span>Read guide →</span></a>
+      <a class="guide" href="/blog/open-enrollment-2027-florida-deadlines.html"><h3>Florida Open Enrollment 2027: Enroll by Dec 15 for Coverage on Jan 1</h3><p>Florida 2027 Open Enrollment: enroll by December 15 for January 1 coverage, or by January 15 for February 1. Key dates and…</p><span>Read guide →</span></a>
+      <a class="guide" href="/blog/florida-2027-premium-increase.html"><h3>Florida Marketplace Premiums Are Rising for 2027. Here&#x27;s How to Compare Before December 15</h3><p>Florida regulators show individual premiums rising 10.4% on average for 2027, before tax credits. Why your cost may differ and…</p><span>Read guide →</span></a>
+      <a class="guide" href="/blog/doctor-in-network-2027-florida.html"><h3>Is Your Doctor Still In-Network for 2027? Check Before You Renew</h3><p>How to check if your doctor, hospital and prescriptions are in-network for a 2027 Florida Marketplace plan on HealthCare.gov,…</p><span>Read guide →</span></a>
+      <a class="guide" href="/blog/aca-refund-checks-2026.html"><h3>The $500 ACA Refund Checks: What We Know So Far</h3><p>The White House says nearly 1 million Marketplace enrollees, including in Florida, will get $500 ACA refund checks. Who…</p><span>Read guide →</span></a>
+      <a class="guide" href="/blog/community-health-centers-doral.html"><h3>Community Health Centers Near Doral That Charge Based on Your Income, and When a Plan Is the Better Fit</h3><p>Community health centers near Doral charge by income and family size. How the sliding fee works, the HRSA finder, and clinic…</p><span>Read guide →</span></a>
+      </div>
+      <a class="more-link" href="/blog/">See all guides →</a>
+    </div>
+  </section>
+
+  <section class="block soft" id="faq">
+    <div class="wrap">
+      <h2 class="section-title">Frequently asked questions</h2>
+      <div class="faq">
+      <details><summary>Does Birke Health sell insurance?</summary><p>No. Birke Health is an advertising and informational website. Plans are offered by the licensed agents who contact you after you ask.</p></details>
+      <details><summary>What does it cost me?</summary><p>Requesting a call is free. Agents may pay Birke Health for referrals, and that fee does not depend on whether you buy a plan.</p></details>
+      <details><summary>Who will contact me?</summary><p>A licensed insurance agent or agency we refer you to, by phone, text or email, as described in the consent box on the form. Reply STOP to opt out of texts.</p></details>
+      <details><summary>Is this a government website?</summary><p>No. Birke Health is not affiliated with or endorsed by Medicare, the Health Insurance Marketplace or any government agency. Official enrollment is at HealthCare.gov.</p></details>
+      <details><summary>Why do you ask for date of birth and income?</summary><p>Agents use them to check which plans and savings may apply to you.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-sub">Birke Health publishes plain-English health insurance guides for Florida families and connects people who ask with licensed insurance agents.</p>
+      <div class="contact-grid">
+        <div><strong>Phone</strong><a href="tel:8003182797">800-318-2797</a></div>
+        <div><strong>Hours</strong><span>Monday to Friday, 10 AM to 6 PM</span></div>
+        <div><strong>Service area</strong><span>All of Florida, by phone and online</span></div>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <div class="footer-inner">
       <p class="footer-brand">© 2026 <strong>Birke Health</strong>. All rights reserved.</p>
@@ -974,29 +342,14 @@
       <p class="footer-copy">Licensed health insurance agent: Christian Madrigal, NPN 20337917</p>
     </div>
   </footer>
-
   <script src="quote-form.js" defer></script>
   <script>
-    // Mobile menu (basic toggle)
-    document.getElementById('menuBtn').addEventListener('click', function() {
-      const links = document.querySelector('.nav-links');
-      if (links.style.display === 'flex') {
-        links.style.display = 'none';
-      } else {
-        links.style.display = 'flex';
-        links.style.flexDirection = 'column';
-        links.style.position = 'absolute';
-        links.style.top = '68px';
-        links.style.left = '0';
-        links.style.right = '0';
-        links.style.background = '#fff';
-        links.style.padding = '1.5rem 2rem';
-        links.style.borderBottom = '1px solid #ede8f5';
-        links.style.zIndex = '99';
-        links.style.gap = '1.2rem';
-      }
+    document.getElementById('menuBtn').addEventListener('click', function () {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+    document.querySelectorAll('.nav-links a').forEach(function (a) {
+      a.addEventListener('click', function () { document.getElementById('navLinks').classList.remove('open'); });
     });
   </script>
-
 </body>
 </html>
