@@ -147,6 +147,7 @@
     .est-table { border-collapse: collapse; width: 100%; font-size: .92rem; max-width: 40rem; }
     .est-table th, .est-table td { text-align: left; padding: .5rem .7rem; border-bottom: 1px solid var(--line); }
     .est-table th { color: var(--muted); font-weight: 600; }
+    .est-form input[type=range] { padding: 0; border: 0; margin-top: .6rem; accent-color: var(--accent); }
     .prose { max-width: 46rem; }
     .prose h2 { font-size: 1.35rem; margin: 2rem 0 .6rem; }
     .prose p, .prose li { color: #343b44; margin-bottom: .7rem; }
@@ -194,7 +195,8 @@
           </div>
           <div>
             <label for="income">Expected 2027 household income (MAGI), before taxes</label>
-            <input id="income" type="text" inputmode="numeric" autocomplete="off" placeholder="45000">
+            <input id="income" type="text" inputmode="numeric" autocomplete="off" value="40000" placeholder="45000">
+            <input id="slider" type="range" min="10000" max="150000" step="500" value="40000" aria-label="Adjust income with a slider">
             <p class="hint">Yearly, in dollars. Include everyone on your tax return.</p>
           </div>
           <div>
@@ -203,13 +205,12 @@
             <p class="hint">The second-lowest-cost Silver plan for your age and county, shown on HealthCare.gov. Add it to see an estimated tax credit.</p>
           </div>
           <p class="est-error" id="err" role="alert"></p>
-          <button type="submit">Estimate my costs</button>
         </form>
       </div>
 
       <div class="est-card est-result" id="result" aria-live="polite">
         <p class="big" style="font-size:1.2rem;color:var(--ink)">Your estimate appears here.</p>
-        <p class="est-note">Enter your household size and income, then press the button.</p>
+        <p class="est-note">Enter your household size and income to see your estimate.</p>
       </div>
     </div>
   </section>
@@ -299,16 +300,17 @@
       return out;
     }
 
-    document.getElementById('est').addEventListener('submit', function (e) {
-      e.preventDefault();
+    var INITIAL = document.getElementById('result').innerHTML;
+    function update() {
       var err = document.getElementById('err'), box = document.getElementById('result');
       var size = parseInt(document.getElementById('size').value, 10);
       var income = num(document.getElementById('income').value);
       var benchRaw = document.getElementById('bench').value.trim();
       var bench = benchRaw === '' ? 0 : num(benchRaw);
       err.textContent = '';
-      if (!(income > 0) || income > 10000000) { err.textContent = 'Enter your yearly household income as a number, such as 45000.'; return; }
-      if (isNaN(bench) || bench < 0) { err.textContent = 'Enter the benchmark premium as a number, or leave it blank.'; return; }
+      if (document.getElementById('income').value.trim() === '') { box.innerHTML = INITIAL; return; }
+      if (!(income > 0) || income > 10000000) { box.innerHTML = INITIAL; err.textContent = 'Enter your yearly household income as a number, such as 45000.'; return; }
+      if (isNaN(bench) || bench < 0) { box.innerHTML = INITIAL; err.textContent = 'Enter the benchmark premium as a number, or leave it blank.'; return; }
       var r = compute(size, income, bench);
       box.textContent = '';
       var dl = document.createElement('dl');
@@ -339,7 +341,17 @@
       a.className = 'est-cta'; a.href = '/#quote'; a.textContent = 'Talk to a licensed agent';
       box.appendChild(a);
       box.appendChild(para('est-note', 'Estimate only. Not a quote, tax advice or an eligibility decision.'));
+    }
+    var form = document.getElementById('est'), inc = document.getElementById('income'), sl = document.getElementById('slider');
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    ['input', 'change'].forEach(function (ev) {
+      form.addEventListener(ev, function (e) {
+        if (e.target === sl) inc.value = sl.value;
+        else if (e.target === inc) { var v = num(inc.value); if (v >= +sl.min && v <= +sl.max) sl.value = v; }
+        update();
+      });
     });
+    update();
   </script>
 </body>
 </html>
