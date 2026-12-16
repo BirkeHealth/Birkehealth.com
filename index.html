@@ -26,6 +26,14 @@
     a { color: var(--accent); }
     img { max-width: 100%; height: auto; }
     .hero-grid > *, .form-row > * { min-width: 0; }
+    .trust { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; }
+    .trust .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding-top: 1.1rem; padding-bottom: 1.1rem; font-size: .92rem; color: var(--muted); }
+    .trust strong { display: block; color: var(--ink); font-size: .95rem; }
+    .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .tile { display: block; text-decoration: none; color: var(--ink); background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 1.1rem 1.2rem; transition: box-shadow .15s, transform .15s; }
+    .tile:hover { box-shadow: 0 8px 24px rgba(20,30,45,.1); transform: translateY(-2px); }
+    .tile strong { display: block; font-size: 1.02rem; margin-bottom: .25rem; }
+    .tile span { color: var(--muted); font-size: .9rem; }
     .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
     .disclosure { background: var(--soft); border-bottom: 1px solid var(--line); font-size: .78rem; color: var(--muted); padding: .45rem 0; }
     .deadline-bar { background: var(--accent); color: #fff; text-align: center; font-size: .9rem; padding: .55rem 1rem; }
@@ -109,6 +117,7 @@
     .footer-copy { max-width: 60rem; line-height: 1.55; }
     @media (max-width: 900px) {
       .hero-grid, .steps, .guides, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+      .trust .wrap, .tiles { grid-template-columns: minmax(0, 1fr); }
       .hero { padding-top: 2rem; }
       .hamburger { display: block; }
       .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; padding: 1rem 1.25rem 1.4rem; gap: 1rem; }
@@ -176,6 +185,7 @@
     <div class="wrap">
       <a href="/" class="nav-logo"><img src="logo.webp" width="160" height="40" alt="Birke Health"></a>
       <ul class="nav-links" id="navLinks">
+        <li><a href="#topics">Topics</a></li>
         <li><a href="#guides">Guides</a></li>
         <li><a href="#how">How it works</a></li>
         <li><a href="#faq">FAQ</a></li>
@@ -277,6 +287,25 @@
     </div>
   </section>
 
+  <div class="trust"><div class="wrap">
+    <div><strong>Not a government site</strong>Birke Health is independent and informational.</div>
+    <div><strong>Licensed agents only</strong>Requests go to licensed insurance agents.</div>
+    <div><strong>Free to request a call</strong>No cost and no obligation.</div>
+  </div></div>
+
+  <section class="block" id="topics">
+    <div class="wrap">
+      <h2 class="section-title">Browse by topic</h2>
+      <p class="section-sub">Short guides on the questions Florida families ask most.</p>
+      <div class="tiles">
+        <a class="tile" href="/blog/doctor-in-network-2027-florida.html"><strong>Doctors and networks</strong><span>Check that your doctor and drugs are covered</span></a>
+        <a class="tile" href="/blog/aca-refund-checks-2026.html"><strong>Refund checks</strong><span>What we know about the $500 ACA checks</span></a>
+        <a class="tile" href="/blog/community-health-centers-doral.html"><strong>Community health centers</strong><span>Clinics that charge by income</span></a>
+        <a class="tile" href="/blog/medicare-immigrants-february-2027.html"><strong>Medicare changes</strong><span>Who could lose coverage on Feb 1, 2027</span></a>
+      </div>
+    </div>
+  </section>
+
   <section class="block soft" id="how">
     <div class="wrap">
       <h2 class="section-title">How it works</h2>
@@ -291,15 +320,12 @@
 
   <section class="block" id="guides">
     <div class="wrap">
-      <h2 class="section-title">Guides for Florida families</h2>
+      <h2 class="section-title">Latest guides</h2>
       <p class="section-sub">Plain-English answers on deadlines, premiums and coverage.</p>
       <div class="guides">
       <a class="guide" href="/blog/missed-december-15-deadline-florida.html"><h3>Missed the Dec 15 Deadline in Florida? Here Is What Happens Next</h3><p>Missed December 15 for 2027 health insurance? You can still enroll through January 15, 2027, with coverage starting February…</p><span>Read guide →</span></a>
       <a class="guide" href="/blog/open-enrollment-2027-florida-deadlines.html"><h3>Florida Open Enrollment 2027: Enroll by Dec 15 for Coverage on Jan 1</h3><p>Florida 2027 Open Enrollment: enroll by December 15 for January 1 coverage, or by January 15 for February 1. Key dates and…</p><span>Read guide →</span></a>
       <a class="guide" href="/blog/florida-2027-premium-increase.html"><h3>Florida Marketplace Premiums Are Rising for 2027. Here&#x27;s How to Compare Before December 15</h3><p>Florida regulators show individual premiums rising 10.4% on average for 2027, before tax credits. Why your cost may differ and…</p><span>Read guide →</span></a>
-      <a class="guide" href="/blog/doctor-in-network-2027-florida.html"><h3>Is Your Doctor Still In-Network for 2027? Check Before You Renew</h3><p>How to check if your doctor, hospital and prescriptions are in-network for a 2027 Florida Marketplace plan on HealthCare.gov,…</p><span>Read guide →</span></a>
-      <a class="guide" href="/blog/aca-refund-checks-2026.html"><h3>The $500 ACA Refund Checks: What We Know So Far</h3><p>The White House says nearly 1 million Marketplace enrollees, including in Florida, will get $500 ACA refund checks. Who…</p><span>Read guide →</span></a>
-      <a class="guide" href="/blog/community-health-centers-doral.html"><h3>Community Health Centers Near Doral That Charge Based on Your Income, and When a Plan Is the Better Fit</h3><p>Community health centers near Doral charge by income and family size. How the sliding fee works, the HRSA finder, and clinic…</p><span>Read guide →</span></a>
       </div>
       <a class="more-link" href="/blog/">See all guides →</a>
     </div>
