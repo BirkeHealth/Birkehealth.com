@@ -138,6 +138,91 @@
       .hamburger { display: flex; }
       .footer-inner { flex-direction: column; text-align: center; }
     }
+  
+/* Quiet restyle: matches the homepage. Overrides the rules above. */
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: #fff; color: #1f2328; }
+.site-nav, nav { background: #fff; border-bottom: 1px solid #e3e6ea; }
+.nav-links a { color: #1f2328; font-size: .95rem; font-weight: 500; letter-spacing: 0; text-transform: none; transition: color .15s; }
+.nav-links a:hover, .nav-links a.active { color: #5C0A6B; }
+.nav-links .nav-cta, .nav-cta { background: #5C0A6B !important; color: #fff !important; border-radius: 10px; padding: .55rem 1.1rem !important; font-weight: 600; }
+.nav-links .nav-cta:hover, .nav-cta:hover { background: #44074F !important; }
+.hamburger span { background: #1f2328; border-radius: 0; }
+.page-hero { background: #f8f6f2; border-bottom: 1px solid #e3e6ea; padding: 3.5rem 1.5rem; text-align: left; }
+.page-hero > * { max-width: 760px; margin-left: auto !important; margin-right: auto !important; }
+.page-hero-label { display: block; font-size: .9rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: #5C0A6B; }
+.page-hero h1 { font-family: inherit; font-weight: 500; color: #1f2328; letter-spacing: -.02em; line-height: 1.15; }
+.page-hero p { color: #5b6470; font-size: 1.1rem; font-weight: 400; }
+.page-hero .meta { font-size: .88rem; color: #5b6470; }
+.page-hero .meta a { color: #5C0A6B; }
+.article h2 { font-family: inherit; font-weight: 500; color: #1f2328; letter-spacing: -.01em; }
+.article h3 { font-family: inherit; font-weight: 600; color: #1f2328; }
+.article a { color: #5C0A6B; font-weight: 500; }
+.answer-box { background: #f8f6f2; border: 1px solid #e3e6ea; border-radius: 12px; }
+.answer-box .label { font-size: .85rem; letter-spacing: 0; text-transform: none; font-weight: 600; color: #5C0A6B; }
+.dates { background: #fff; border: 1px solid #e3e6ea; box-shadow: none; }
+.dates th { background: #f8f6f2; color: #1f2328; font-weight: 600; font-size: .9rem; letter-spacing: 0; text-transform: none; }
+.dates td:first-child { color: #5C0A6B; font-weight: 600; }
+.dates tr.hl td { background: #f6eefa; }
+.inline-cta { background: #f8f6f2; border: 1px solid #e3e6ea; border-radius: 12px; }
+.inline-cta p { color: #1f2328 !important; font-weight: 500; }
+.btn-gold, .btn-pill, .btn-form, .btn-submit { background: #5C0A6B; color: #fff !important; border-radius: 10px; font-size: .95rem; font-weight: 600; letter-spacing: 0; text-transform: none; transition: background-color .15s; }
+.btn-gold:hover, .btn-pill:hover, .btn-form:hover, .btn-submit:hover { background: #44074F; transform: none; }
+.faq details { background: #fff; border: 1px solid #e3e6ea; }
+.faq summary { font-weight: 600; }
+.faq summary::after { color: #5C0A6B; }
+.sources { border-top-color: #e3e6ea; }
+.post-card { background: #fff; border: 1px solid #e3e6ea; border-radius: 12px; transition: border-color .15s; }
+.post-card:hover { transform: none; box-shadow: none; border-color: #5C0A6B; }
+.post-card .tag { font-size: .85rem; letter-spacing: 0; text-transform: none; font-weight: 500; color: #5C0A6B; }
+.post-card h2 { font-family: inherit; font-weight: 600; }
+.post-card .more { color: #5C0A6B; font-weight: 600; }
+section.contact-section, .contact { background: #f8f6f2; border-top: 1px solid #e3e6ea; }
+.quote-title, .form-title { font-family: inherit; font-weight: 600; font-size: 1.5rem; color: #1f2328; }
+.quote-intro { color: #5b6470; }
+.form-group label, .form-field label { font-size: .8rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: #1f2328; }
+.form-group input, .form-group select, .form-field input, .form-field select { background: #fff; border: 1px solid #c9ced6; color: #1f2328; border-radius: 8px; }
+.form-group input::placeholder { color: #8a929d; }
+.form-group input:focus, .form-group select:focus, .form-field input:focus, .form-field select:focus { border-color: #5C0A6B; outline: 2px solid #5C0A6B; outline-offset: 1px; }
+.form-group input[type="date"] { color-scheme: light; }
+.quote-consent label { color: #5b6470; }
+.quote-consent strong { color: #1f2328; }
+.quote-consent input { accent-color: #5C0A6B; }
+.has-error input, .has-error select { border-color: #c62828 !important; }
+.field-error, .quote-status { color: #c62828; }
+.form-success { background: #f6eefa; border: 1px solid #5C0A6B; color: #1f2328; }
+.quote-success a { color: #5C0A6B; }
+
+footer { background: #14181d; color: #c9ced6; padding: 2.5rem 1.25rem; font-size: .85rem; }
+footer a { color: #fff; }
+.footer-inner { max-width: 1120px; display: grid; gap: .8rem; justify-content: stretch; align-items: start; text-align: left; }
+.footer-links { gap: 1.2rem; flex-wrap: wrap; }
+.footer-links a { font-size: .85rem; font-weight: 400; text-transform: none; letter-spacing: 0; color: #fff; }
+.footer-links a:hover { text-decoration: underline; color: #fff; }
+.footer-brand, .footer-copy { font-family: inherit; font-size: .85rem; color: #c9ced6; line-height: 1.55; }
+.footer-brand strong, .footer-copy strong { color: #fff; }
+.footer-copy a { color: inherit; }
+.btn-gold, .btn-pill, .btn-form, .btn-submit { box-shadow: none; }
+
+:root { --font-display: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; --gold: #5C0A6B; }
+h1, h2 { font-weight: 500; }
+h3, h4, .team-card h2, .policy-section h2, .policy-section h3, .cat-card h3, .term-card h3, .aca-card h3, .vision-card h3 { font-weight: 600; letter-spacing: 0; }
+.section-heading, .mission-strip h2, .resource-intro h2, .resource-section h2, .cta-inner h2 { font-weight: 500; letter-spacing: -.01em; }
+.section-tag, .cta-tag { font-size: .9rem; letter-spacing: 0; text-transform: none; font-weight: 500; color: #5C0A6B; }
+.team-badge { font-size: .8rem; letter-spacing: 0; text-transform: none; }
+.team-card .team-title { font-size: .9rem; letter-spacing: 0; text-transform: none; color: #5C0A6B; }
+.team-card:hover, .cat-card:hover, .term-card:hover, .aca-card:hover, .vision-card:hover { transform: none; box-shadow: none; border-color: #5C0A6B; }
+.bg-kenny, .bg-legacy { background: #f8f6f2; }
+.btn-gold:hover { transform: none; box-shadow: none; }
+.mission-strip, .cta-section, .cta-inner, .contact-box { background: #f8f6f2 !important; color: #1f2328 !important; border: 1px solid #e3e6ea; }
+.mission-strip *, .cta-inner *, .contact-box * { color: #1f2328 !important; }
+.mission-strip a, .cta-inner a, .contact-box a { color: #5C0A6B !important; }
+.mission-strip .btn-gold, .cta-inner .btn-gold, .contact-box .btn-gold { color: #fff !important; }
+.page-hero::before, .page-hero-label::before { display: none; }
+.page-hero { background-image: none; }
+.team-avatar-placeholder { font-size: 3rem; font-weight: 500; color: #5C0A6B; letter-spacing: 0; }
+.page-hero-inner { width: 100%; text-align: left; }
+.page-hero p, .page-hero-label, .page-hero-inner > * { margin-left: 0 !important; margin-right: 0 !important; text-align: left; }
+.team-avatar-placeholder { aspect-ratio: auto; height: 12rem; }
   </style>
   <script src="tracking.js" defer></script>
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -182,21 +267,21 @@
 
       <!-- Kenny -->
       <div class="team-card">
-        <div class="team-avatar-placeholder bg-kenny">🧢</div>
+        <div class="team-avatar-placeholder bg-kenny">KV</div>
         <div class="team-card-body">
           <span class="team-badge">Founder</span>
           <h2>Kenneth Vargas</h2>
           <p class="team-title">@InsuredKenny — Founder &amp; Licensed Agent</p>
           <p>Kenneth Vargas, known online as "InsuredKenny," founded Birke Health and is a licensed insurance agent.</p>
           <div class="team-social">
-            <a href="https://www.instagram.com/insuredkenny" target="_blank">📸 @InsuredKenny</a>
+            <a href="https://www.instagram.com/insuredkenny" target="_blank">@InsuredKenny</a>
           </div>
         </div>
       </div>
 
       <!-- Christian -->
       <div class="team-card">
-        <div class="team-avatar-placeholder bg-legacy">⚙️</div>
+        <div class="team-avatar-placeholder bg-legacy">CM</div>
         <div class="team-card-body">
           <span class="team-badge">Licensed Agent</span>
           <h2>Christian Madrigal</h2>
