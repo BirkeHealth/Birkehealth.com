@@ -76,8 +76,11 @@
     .quote-consent label { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400; font-size: .74rem; line-height: 1.5; color: var(--muted); cursor: pointer; }
     .quote-consent strong { color: var(--ink); }
     .quote-consent input { margin-top: .2rem; width: 18px; height: 18px; flex: none; accent-color: var(--accent); }
-    .quote-form button[type=submit] { font: inherit; font-weight: 700; font-size: 1rem; background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: .85rem 1.2rem; cursor: pointer; }
-    .quote-form button[type=submit]:hover { background: var(--accent-dark); }
+    .quote-step { display: grid; gap: .85rem; }
+    .quote-step[hidden] { display: none; }
+    .quote-form button[type=submit], .quote-form .quote-next { font: inherit; font-weight: 700; font-size: 1rem; background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: .85rem 1.2rem; cursor: pointer; }
+    .quote-form button[type=submit]:hover, .quote-form .quote-next:hover { background: var(--accent-dark); }
+    .quote-form .quote-next:focus-visible, .quote-form button[type=submit]:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
     .quote-form button[type=submit]:disabled { opacity: .6; cursor: wait; }
     .has-error input, .has-error select { border-color: #c62828 !important; }
     .field-error { color: #c62828; font-size: .78rem; }
@@ -222,6 +225,7 @@
         <p class="quote-intro">It takes about a minute. A licensed insurance agent will contact you.</p>
         <form class="contact-form quote-form" data-site="birke" data-lang="en"
               data-endpoint="https://bha-crm.onrender.com/api/public/quote-request" novalidate>
+          <div class="quote-step" data-step="1">
           <div class="form-row">
             <div class="form-group">
               <label for="q-first">First name *</label>
@@ -234,22 +238,32 @@
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label for="q-dob">Date of birth *</label>
-              <input type="date" id="q-dob" name="dob" autocomplete="bday" min="1900-01-01">
-            </div>
-            <div class="form-group">
               <label for="q-phone">Phone *</label>
               <input type="tel" id="q-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="(555) 000-0000" maxlength="20">
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="q-email">Email</label>
-              <input type="email" id="q-email" name="email" autocomplete="email" placeholder="you@example.com" maxlength="120">
             </div>
             <div class="form-group">
               <label for="q-zip">Zip code *</label>
               <input type="text" id="q-zip" name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="5" placeholder="33126">
+            </div>
+          </div>
+          <div class="quote-consent">
+            <label>
+              <input type="checkbox" name="consent">
+              <span><strong>Consent for Communications and Data Use *</strong><br>
+              I agree that Birke Health Agency LLC (Birke Health) may share my information with licensed insurance agents and agencies, and that they and Birke Health may contact me about health insurance by phone, text message or email, including with automated technology or prerecorded messages. I give my express written consent under the Telephone Consumer Protection Act (TCPA), 47 U.S.C. § 227 and 47 C.F.R. § 64.1200, and the CAN-SPAM Act. Consent is not a condition of buying anything. Message and data rates may apply. I can revoke consent at any time by replying STOP.</span>
+            </label>
+          </div>
+          <button type="button" class="btn-form quote-next">Continue</button>
+          </div>
+          <div class="quote-step" data-step="2" hidden>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="q-dob">Date of birth *</label>
+              <input type="date" id="q-dob" name="dob" autocomplete="bday" min="1900-01-01">
+            </div>
+            <div class="form-group">
+              <label for="q-email">Email</label>
+              <input type="email" id="q-email" name="email" autocomplete="email" placeholder="you@example.com" maxlength="120">
             </div>
           </div>
           <div class="form-row">
@@ -277,14 +291,8 @@
             <label for="q-company">Company</label>
             <input type="text" id="q-company" name="company" tabindex="-1" autocomplete="off">
           </div>
-          <div class="quote-consent">
-            <label>
-              <input type="checkbox" name="consent">
-              <span><strong>Consent for Communications and Data Use *</strong><br>
-              I agree that Birke Health Agency LLC (Birke Health) may share my information with licensed insurance agents and agencies, and that they and Birke Health may contact me about health insurance by phone, text message or email, including with automated technology or prerecorded messages. I give my express written consent under the Telephone Consumer Protection Act (TCPA), 47 U.S.C. § 227 and 47 C.F.R. § 64.1200, and the CAN-SPAM Act. Consent is not a condition of buying anything. Message and data rates may apply. I can revoke consent at any time by replying STOP.</span>
-            </label>
-          </div>
           <button type="submit" class="btn-form">Request a Call</button>
+          </div>
           <p class="quote-status" role="alert"></p>
         </form>
         <div class="form-success quote-success" tabindex="-1" hidden>
