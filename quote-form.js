@@ -109,19 +109,52 @@
       if (e.target.name) fieldError(e.target.name, null);
     });
 
+    var steps = form.querySelectorAll(".quote-step");
+    var STEP1 = ["firstName", "lastName", "phone", "zip", "consent"];
+    var started = false;
+
+    function track(name, params) { if (window.gtag) window.gtag("event", name, params); }
+
+    // Only the field name is sent to GA4, never its value.
+    form.addEventListener("focusin", function () {
+      if (started) return;
+      started = true;
+      track("form_start", { form_site: form.dataset.site });
+    });
+
+    function showStep(n) {
+      for (var i = 0; i < steps.length; i++) steps[i].hidden = i !== n - 1;
+    }
+
+    function checkFields(keys) {
+      var errs = validate(read());
+      var bad = keys.filter(function (k) { return errs[k]; });
+      keys.forEach(function (k) { fieldError(k, errs[k] ? t[k] : null); });
+      bad.forEach(function (k) { track("form_error", { form_site: form.dataset.site, field_name: k }); });
+      if (bad.length) {
+        var el = form.elements[bad[0]];
+        if (el && el.offsetParent === null) showStep(STEP1.indexOf(bad[0]) < 0 ? 2 : 1);
+        if (el) el.focus();
+      }
+      return bad.length === 0;
+    }
+
+    var next = form.querySelector(".quote-next");
+    function goNext() {
+      if (status) status.textContent = "";
+      if (!checkFields(STEP1)) return;
+      showStep(2);
+      form.elements.dob.focus();
+    }
+    if (next) next.addEventListener("click", goNext);
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (status) status.textContent = "";
+      // Enter key on step 1 acts as Continue.
+      if (steps.length && steps[0].hidden === false) return goNext();
+      if (!checkFields(["firstName", "lastName", "dob", "phone", "email", "zip", "people", "income", "consent"])) return;
       var data = read();
-      var errs = validate(data);
-      ["firstName", "lastName", "dob", "phone", "email", "zip", "people", "income", "consent"].forEach(function (k) {
-        fieldError(k, errs[k] ? t[k] : null);
-      });
-      var first = Object.keys(errs)[0];
-      if (first) {
-        if (form.elements[first]) form.elements[first].focus();
-        return;
-      }
 
       if (btn) { btn.disabled = true; btn.textContent = t.sending; }
       fetch(form.dataset.endpoint, {
